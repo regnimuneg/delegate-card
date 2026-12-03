@@ -4,6 +4,7 @@ import { useAuth } from '../hooks/useAuth';
 import { Button, Input, Card } from '../../../shared/components';
 import { IS_MOCK_MODE } from '../../../shared/utils/api';
 import './Login.css';
+import './LoginIC27.css';
 
 /**
  * Login Page
@@ -94,10 +95,10 @@ export function Login() {
                 </div>
                 <div className="login-left-overlay"></div>
                 <div className="login-brand-content">
-                    <img src="/assets/jnimun/logos/jnimun-crest.png" alt="JNIMUN crest" className="login-logo-image" />
+                    <img src="/ic27/star.png" alt="" className="login-logo-image" />
                     <div className="login-logo">
-                        <span className="login-logo-text">JNIMUN</span>
-                        <span className="login-logo-year">'26</span>
+                        <span className="login-logo-text">NIMUN</span>
+                        <span className="login-logo-year">'27</span>
                     </div>
                     <p className="login-tagline">DELEGATE PORTAL</p>
                 </div>
@@ -106,7 +107,7 @@ export function Login() {
             {/* Right Panel - Form */}
             <div className="login-right-panel">
                 <div className="login-form-container">
-                    <div className="login-mobile-brand"><img src="/assets/jnimun/logos/jnimun-crest.png" alt="" /> JNIMUN<span>'26</span></div>
+                    <div className="login-mobile-brand"><img src="/ic27/star.png" alt="" /> NIMUN<span>'27</span></div>
                     <Card variant="elevated" padding="large" className="login-card">
                         <h1 className="login-title">Welcome Back</h1>
                         <p className="login-subtitle">Sign in to access your delegate dashboard</p>
@@ -177,7 +178,6 @@ export function Login() {
                             </Link>
                         </div>
                     </Card>
-                    <img src="/assets/jnimun/stickers/speak-up-note.png" className="login-sticker login-sticker--note" alt="" aria-hidden="true" />
                 </div>
             </div>
         </div>

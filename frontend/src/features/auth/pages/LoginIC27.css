@@ -1,0 +1,160 @@
+/* IC'27 look for the login page only (the rest of the portal is unchanged).
+   Same style as nimuneg.org/IC27 and /apply: cream background, thin ink
+   borders, square corners, IC'27 blue, Monument Extended and Consolas.
+   Everything is scoped to .login-page. */
+
+@font-face {
+    font-family: 'Monument Extended';
+    src: url('/fonts/MonumentExtended-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Monument Extended';
+    src: url('/fonts/MonumentExtended-Ultrabold.woff2') format('woff2');
+    font-weight: 700 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+.login-page {
+    --ic-blue: #183591;
+    --ic-blue-dark: #10266b;
+    --ic-ink: #202020;
+    --ic-cream: #f3ece4;
+    --ic-paper: #faf6f1;
+    --ic-line: #d6cabb;
+    --ic-border: 1.5px solid var(--ic-ink);
+    --ic-display: 'Monument Extended', 'Arial Black', sans-serif;
+    --ic-mono: Consolas, Menlo, Monaco, 'Liberation Mono', 'Courier New', monospace;
+    --ic-cream-filter: brightness(0) invert(94%) sepia(6%) saturate(331%) hue-rotate(338deg);
+
+    /* Point the old tokens at the IC'27 palette inside the login page */
+    --nimun-blue: var(--ic-blue);
+    --nimun-blue-dark: var(--ic-blue-dark);
+    --text-primary: var(--ic-ink);
+    --text-secondary: #4a4540;
+    --font-primary: var(--ic-mono);
+    --font-heading: var(--ic-display);
+    --jn-blue: var(--ic-blue);
+    --jn-blue-deep: var(--ic-ink);
+    --jn-pink: var(--ic-blue);
+    --jn-yellow: var(--ic-cream);
+    --jn-sky: var(--ic-cream);
+    --font-anton: var(--ic-display);
+    --font-display: var(--ic-display);
+    --font-hand: var(--ic-mono);
+
+    background: var(--ic-cream) !important;
+    color: var(--ic-ink);
+    font-family: var(--ic-mono);
+}
+
+/* Square corners and flat surfaces, like the IC'27 page */
+.login-page:not(#_) *, .login-page:not(#_) *::before, .login-page:not(#_) *::after {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+/* Left panel: photos under an IC'27 blue overlay */
+.login-left-panel { border-right: var(--ic-border) !important; }
+.login-left-overlay { background: rgba(24, 53, 145, 0.88) !important; }
+.login-logo-image {
+    width: 110px !important;
+    height: 110px !important;
+    filter: var(--ic-cream-filter) !important;
+}
+.login-logo {
+    font-family: var(--ic-display) !important;
+    font-weight: 900;
+    color: var(--ic-cream) !important;
+    font-size: clamp(2.6rem, 4.4vw, 4.2rem) !important;
+    letter-spacing: 0.02em !important;
+}
+.login-logo-year { color: var(--ic-cream) !important; opacity: 0.75; }
+.login-tagline {
+    background: transparent !important;
+    border: 1.5px solid var(--ic-cream) !important;
+    color: var(--ic-cream) !important;
+    font-family: var(--ic-mono) !important;
+    font-weight: 700 !important;
+}
+
+/* Form card */
+.login-page .login-card {
+    position: relative;
+    overflow: visible !important;
+    background: transparent !important;
+    border: var(--ic-border) !important;
+}
+/* Blue sparkle on the card corner, as on /apply */
+.login-page .login-card::after {
+    content: '';
+    position: absolute;
+    top: -46px;
+    right: -44px;
+    width: 92px;
+    height: 92px;
+    background: url('/ic27/star.png') center / contain no-repeat;
+    pointer-events: none;
+}
+.login-title {
+    font-family: var(--ic-display) !important;
+    font-weight: 900 !important;
+    color: var(--ic-ink) !important;
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem) !important;
+    letter-spacing: 0.01em !important;
+}
+.login-subtitle { font-family: var(--ic-mono) !important; color: var(--ic-ink) !important; }
+.login-mock-hint { background: var(--ic-paper) !important; border: var(--ic-border) !important; color: var(--ic-ink) !important; }
+
+.login-page label, .login-page .input-label { font-family: var(--ic-mono); color: var(--ic-ink); letter-spacing: 0.06em; }
+.login-page input {
+    font-family: var(--ic-mono) !important;
+    background: var(--ic-paper) !important;
+    border: var(--ic-border) !important;
+    color: var(--ic-ink) !important;
+}
+.login-page input:focus {
+    border-color: var(--ic-blue) !important;
+    outline: 2px solid rgba(24, 53, 145, 0.25);
+    outline-offset: 0;
+}
+
+.login-page .btn, .login-page button[type='submit'] {
+    background: var(--ic-blue) !important;
+    border: 0 !important;
+    color: var(--ic-cream) !important;
+    font-family: var(--ic-display) !important;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+}
+.login-page .btn:hover:not(:disabled), .login-page button[type='submit']:hover:not(:disabled) {
+    background: var(--ic-blue-dark) !important;
+    transform: none !important;
+}
+
+.login-error { border: 1.5px solid #c62828 !important; background: #fbeaea !important; color: #c62828 !important; }
+.login-divider { color: #7a7168 !important; }
+.login-divider::before, .login-divider::after { border-top: 1.5px solid var(--ic-line) !important; }
+.login-claim-link, .login-forgot-link {
+    color: var(--ic-blue) !important;
+    text-decoration-color: var(--ic-blue) !important;
+    text-decoration-thickness: 1.5px !important;
+}
+
+/* Phone */
+.login-mobile-brand {
+    font-family: var(--ic-display) !important;
+    font-weight: 900;
+    color: var(--ic-ink) !important;
+    font-size: 1.6rem !important;
+}
+.login-mobile-brand span { color: var(--ic-blue) !important; margin-left: -8px; }
+.login-mobile-brand img { width: 40px !important; }
+@media (max-width: 520px) {
+    .login-page .login-card::after { top: -34px; right: -10px; width: 64px; height: 64px; }
+}
