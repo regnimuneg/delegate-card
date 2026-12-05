@@ -16,6 +16,7 @@ export function Login() {
     // Image slideshow URLs (local images from public folder)
     // Note: Folder name is case-insensitive on Windows, but use lowercase to match filesystem
     const slideshowImages = [
+        '/ic27/hero.jpg',
         '/slideshowimages/_NU27875.jpg',
         '/slideshowimages/CCPCJ\'26.jpg',
         '/slideshowimages/Council2.png',
@@ -94,21 +95,25 @@ export function Login() {
                 </div>
                 <div className="login-left-overlay"></div>
                 <div className="login-brand-content">
-                    <img src="/assets/jnimun/logos/jnimun-crest.png" alt="JNIMUN crest" className="login-logo-image" />
+                    <p className="login-kicker"><span>NIMUN INTERNATIONAL CONFERENCE</span><i /></p>
                     <div className="login-logo">
-                        <span className="login-logo-text">JNIMUN</span>
-                        <span className="login-logo-year">'26</span>
+                        <span className="login-logo-text">NIMUN</span>
+                        <span className="login-logo-year">'27</span>
                     </div>
-                    <p className="login-tagline">DELEGATE PORTAL</p>
+                    <p className="login-tagline">SETTING THE STANDARD</p>
+                    <p className="login-portal-label">DELEGATE PORTAL</p>
                 </div>
+                <img src="/ic27/stamp.png" alt="NIMUN'27 Setting the Standard emblem" className="login-stamp" />
+                <span className="login-corner login-corner--tl" aria-hidden="true" />
+                <span className="login-corner login-corner--br" aria-hidden="true" />
             </div>
 
             {/* Right Panel - Form */}
             <div className="login-right-panel">
                 <div className="login-form-container">
-                    <div className="login-mobile-brand"><img src="/assets/jnimun/logos/jnimun-crest.png" alt="" /> JNIMUN<span>'26</span></div>
+                    <div className="login-mobile-brand">NIMUN<span>'27</span></div>
                     <Card variant="elevated" padding="large" className="login-card">
-                        <h1 className="login-title">Welcome Back</h1>
+                        <h1 className="login-title">WELCOME <b>BACK</b></h1>
                         <p className="login-subtitle">Sign in to access your delegate dashboard</p>
 
                         {IS_MOCK_MODE && (
@@ -177,7 +182,9 @@ export function Login() {
                             </Link>
                         </div>
                     </Card>
-                    <img src="/assets/jnimun/stickers/speak-up-note.png" className="login-sticker login-sticker--note" alt="" aria-hidden="true" />
+                    <span className="login-card-corner login-card-corner--tl" aria-hidden="true" />
+                    <span className="login-card-corner login-card-corner--br" aria-hidden="true" />
+                    <img src="/ic27/star.png" className="login-star" alt="" aria-hidden="true" />
                 </div>
             </div>
         </div>
